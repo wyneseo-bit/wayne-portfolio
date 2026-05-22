@@ -1,6 +1,7 @@
 'use client'
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
+import Image from 'next/image'
 
 const stats = [
   { value: '77K+', label: 'Twitter Followers Grown' },
@@ -30,12 +31,19 @@ export default function About() {
           className="flex justify-center"
         >
           <div className="relative w-72 h-72">
-            <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-[#00d4ff]/20 to-[#7c3aed]/20 blur-2xl" />
-            <div className="relative w-full h-full rounded-3xl border border-white/10 bg-white/[0.03] flex flex-col items-center justify-center gap-3">
-              <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#00d4ff]/30 to-[#7c3aed]/30 border border-white/10 flex items-center justify-center text-3xl">
-                🚀
-              </div>
-              <span className="text-xs text-gray-600 tracking-widest uppercase">Photo coming soon</span>
+            {/* Glow behind photo */}
+            <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-[#00d4ff]/20 to-[#7c3aed]/20 blur-2xl scale-110" />
+            {/* Photo */}
+            <div className="relative w-full h-full rounded-3xl overflow-hidden border border-white/10">
+              <Image
+                src="/wayne.jpg"
+                alt="Wayne Choo"
+                fill
+                className="object-cover object-top"
+                priority
+              />
+              {/* Subtle gradient overlay at bottom */}
+              <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0a0a0a]/40 to-transparent" />
             </div>
           </div>
         </motion.div>
