@@ -23,10 +23,9 @@ export default function Hero() {
       <div className="absolute inset-0 grid-bg" />
       {/* Vignette overlay */}
       <div className="absolute inset-0 bg-gradient-radial from-transparent via-[#0a0a0a]/40 to-[#0a0a0a]" />
-      {/* Teal glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-[#00d4ff]/5 rounded-full blur-[140px] pointer-events-none" />
-      {/* Purple accent glow */}
-      <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-[#7c3aed]/5 rounded-full blur-[120px] pointer-events-none" />
+      {/* Static ambient glows (subtle, behind cursor effect) */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-[#00d4ff]/4 rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-[#7c3aed]/4 rounded-full blur-[130px] pointer-events-none" />
 
       <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
         <motion.div
