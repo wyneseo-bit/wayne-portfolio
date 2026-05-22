@@ -21,7 +21,6 @@ export default function Experience() {
         </motion.div>
 
         <div className="relative">
-          {/* Timeline line */}
           <div className="absolute left-[31px] top-2 bottom-2 w-px bg-gradient-to-b from-[#00d4ff]/40 via-[#7c3aed]/20 to-transparent" />
 
           <div className="space-y-8">
@@ -33,7 +32,7 @@ export default function Experience() {
                 transition={{ duration: 0.55, delay: i * 0.12 }}
                 className="relative pl-16"
               >
-                {/* Dot */}
+                {/* Timeline dot */}
                 <div
                   className={`absolute left-[24px] top-5 w-4 h-4 rounded-full border-2 transition-all duration-300 ${
                     item.current
@@ -43,7 +42,7 @@ export default function Experience() {
                 />
 
                 <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6 hover:border-white/[0.14] hover:bg-white/[0.04] transition-all duration-300">
-                  <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
+                  <div className="flex flex-wrap items-start justify-between gap-2 mb-1">
                     <div>
                       <div className="flex items-center gap-2 mb-1">
                         <h3 className="text-white font-semibold text-base">{item.company}</h3>
@@ -53,11 +52,23 @@ export default function Experience() {
                           </span>
                         )}
                       </div>
-                      <p className="text-[#00d4ff]/80 text-sm">{item.role}</p>
+                      <p className="text-[#00d4ff]/80 text-sm font-medium">{item.role}</p>
                     </div>
                     <span className="text-xs text-gray-600 whitespace-nowrap mt-0.5">{item.period}</span>
                   </div>
-                  <p className="text-gray-500 text-sm leading-relaxed mb-4">{item.description}</p>
+
+                  <p className="text-gray-500 text-sm leading-relaxed mt-3 mb-4">{item.description}</p>
+
+                  {/* Bullet points */}
+                  <ul className="space-y-1.5 mb-4">
+                    {item.bullets.map((b, j) => (
+                      <li key={j} className="flex gap-2 text-sm text-gray-400 leading-relaxed">
+                        <span className="text-[#00d4ff]/50 mt-1.5 flex-shrink-0">▸</span>
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+
                   <div className="flex flex-wrap gap-1.5">
                     {item.tags.map(tag => (
                       <span

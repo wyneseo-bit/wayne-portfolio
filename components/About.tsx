@@ -3,10 +3,10 @@ import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 
 const stats = [
-  { value: '5+', label: 'Years in Crypto' },
-  { value: '40+', label: 'KOL Partnerships' },
-  { value: '6', label: 'SEA Countries' },
-  { value: '3', label: 'Major Ecosystems' },
+  { value: '77K+', label: 'Twitter Followers Grown' },
+  { value: '60+', label: 'Asian KOLs Onboarded' },
+  { value: '80+', label: 'Base Builders Supported' },
+  { value: '6', label: 'Events Organised' },
 ]
 
 const socials = [
@@ -48,15 +48,17 @@ export default function About() {
         >
           <p className="text-xs tracking-[0.3em] text-[#00d4ff]/70 uppercase mb-4 font-medium">About Me</p>
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 leading-tight">
-            Building at the frontier of Web3 & AI.
+            Dev-turned-growth. Code, culture & data.
           </h2>
           <p className="text-gray-400 leading-relaxed mb-4">
-            I help Web3 ecosystems grow — from zero to traction. Formerly at Coinbase driving Southeast Asia
-            expansion for Base, I specialise in KOL relations, builder onboarding, and ecosystem GTM strategy.
+            I blend code, culture & data to scale Web3 products across SEA. Started as a frontend developer,
+            moved into Web3 community building, and now specialise in KOL strategy, ecosystem growth, and
+            AI-powered growth ops — based between Malaysia and Singapore.
           </p>
           <p className="text-gray-400 leading-relaxed mb-8">
-            I don&apos;t just run campaigns — I build the systems, relationships, and narratives that make ecosystems
-            stick. Currently exploring AI tooling that makes the next wave of builders and users interact with Web3.
+            Most recently at Coinbase / Base as SEA Growth Analyst — bridging 60+ Asian KOLs, supporting 80+
+            builders, and building AI workflow tools with Claude & GPT to automate regional reporting. Always
+            looking for the next ecosystem to grow.
           </p>
 
           {/* Stats */}
