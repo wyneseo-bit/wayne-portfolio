@@ -55,6 +55,7 @@ a{color:inherit}
 
 /* ---------- section jump bar ---------- */
 .jump{border-bottom:1.5px solid var(--ink);background:var(--paper)}
+@media (max-width:759px){.jump{display:none}} /* phones use the side Menu */
 .jump__list{list-style:none;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding-block:14px}
 .jump a{display:inline-flex;align-items:baseline;gap:8px;text-decoration:none;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:8px 14px;background:var(--paper);transition:background .2s,color .2s,border-color .2s}
 .jump a small{font-size:10px;color:var(--blue)}
