@@ -218,6 +218,25 @@ a{color:inherit}
 .snap--cal .tape{left:auto;right:12%;transform:rotate(5deg)}
 .snap__n{position:absolute;z-index:2;top:-11px;left:14px;background:var(--blue);color:var(--paper);padding:4px 8px;font-size:10px}
 .hl .snap__n{position:static}
+/* single visual per case */
+.story--one{margin-top:4px}
+.story--one > *{width:min(100%,680px)}
+.snap--l{justify-self:start;transform:rotate(-1.2deg)}
+.snap--r{justify-self:end;transform:rotate(1.3deg)}
+.snap--tall{width:min(100%,380px)!important}
+.browser{position:relative;margin:0;background:#fff;border:1.5px solid var(--ink);box-shadow:8px 8px 0 var(--blue);min-width:0}
+.browser__bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1.5px solid var(--ink);background:var(--paper-2)}
+.browser__bar i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink)}
+.browser__bar span{margin-left:10px;font-family:var(--mono);font-size:11px;color:var(--ink-soft);background:var(--paper);border:1px solid var(--line);padding:3px 10px;border-radius:999px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.browser img{display:block;width:100%;height:auto}
+.browser figcaption{font-family:var(--hand);font-size:24px;line-height:1.15;padding:10px 14px 14px;border-top:1.5px solid var(--ink)}
+.quote{position:relative;margin:0;background:var(--blue);color:var(--paper);padding:34px clamp(18px,4vw,36px) 26px;min-width:0}
+.quote blockquote{margin:0;font-family:var(--body);font-size:clamp(19px,2.1vw,24px);line-height:1.35;font-weight:500;text-wrap:pretty}
+.quote figcaption{display:flex;flex-direction:column;gap:2px;margin-top:22px;padding-top:14px;border-top:1px solid rgba(242,241,236,.35)}
+.quote figcaption b{font-family:var(--hand);font-size:26px;font-weight:700}
+.quote figcaption span{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#C9D5FF}
+.quote .snap__n{background:var(--ink)}
+
 .hl{position:relative;background:var(--ink);color:var(--paper);padding:26px clamp(16px,4vw,40px) 40px;transform:rotate(-.4deg);
   background-image:radial-gradient(rgba(242,241,236,.35) 1px,transparent 1.2px),radial-gradient(rgba(242,241,236,.18) 1px,transparent 1.2px);background-size:46px 46px,29px 29px;background-position:0 0,13px 21px}
 .hl__top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:30px}
@@ -507,6 +526,15 @@ a{color:inherit}
               </ul>
               <a href="https://x.com/cityprotocolHQ/status/2041518714596868097" target="_blank" rel="noopener">View post ↗</a>
             </div>
+
+            <div class="story story--one">
+              <figure class="snap snap--r">
+                <span class="tape" aria-hidden="true"></span>
+                <span class="snap__n mono">Campaign key visual</span>
+                <img src="assets/cases/city-protocol.webp" width="2000" height="1493" loading="lazy" alt="City Protocol × Base Discovery campaign card: discover the latest projects on Base, with a reward pool from 10+ leading Base projects">
+                <figcaption>base discovery: a reward pool from 10+ leading base projects.</figcaption>
+              </figure>
+            </div>
           </div>
         </details>
 
@@ -532,6 +560,15 @@ a{color:inherit}
                 <li>Planned for other regions</li>
               </ul>
               <a href="https://apac-sample.vercel.app/" target="_blank" rel="noopener">Open dashboard ↗</a>
+            </div>
+
+            <div class="story story--one">
+              <figure class="browser snap--l">
+                <span class="snap__n mono">Live dashboard</span>
+                <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>apac-sample.vercel.app</span></div>
+                <img src="assets/cases/apac-dashboard.webp" width="1365" height="978" loading="lazy" alt="Base APAC dashboard, Signups tab: total signups, top market and active markets, with a bar chart of signups by country">
+                <figcaption>signups, MAU/MATU, DEX volume and efficiency, 13 markets in one place. built solo with claude code.</figcaption>
+              </figure>
             </div>
           </div>
         </details>
@@ -560,6 +597,15 @@ a{color:inherit}
               </ul>
               <a href="https://x.com/okxchinese/status/2015289953144697089/video/1" target="_blank" rel="noopener">OKX post ↗</a><a href="https://x.com/wyneseoo/status/2016183393718042899" target="_blank" rel="noopener">My post ↗</a>
             </div>
+
+            <div class="story story--one">
+              <figure class="snap snap--r snap--tall">
+                <span class="tape" aria-hidden="true"></span>
+                <span class="snap__n mono">Red carpet</span>
+                <img src="assets/cases/okx-cny.webp" width="1024" height="1365" loading="lazy" alt="Wayne with the OKX and Base team on the red carpet at the OKX Chinese New Year dinner, alongside performers in traditional Thai costume">
+                <figcaption>年夜饭 with OKX &amp; OG Labs. me in the white tee.</figcaption>
+              </figure>
+            </div>
           </div>
         </details>
 
@@ -587,6 +633,15 @@ a{color:inherit}
               </ul>
               <a href="https://x.com/ns/status/2001198643509154097" target="_blank" rel="noopener">View post ↗</a>
             </div>
+
+            <div class="story story--one">
+              <figure class="snap snap--l">
+                <span class="tape" aria-hidden="true"></span>
+                <span class="snap__n mono">Batches 002</span>
+                <img src="assets/cases/founders-house.webp" width="2000" height="1333" loading="lazy" alt="Group photo of founders and the Base team in front of the Base Network State: Founders' House backdrop">
+                <figcaption>base network state: founders' house. the APAC teams, all in one frame.</figcaption>
+              </figure>
+            </div>
           </div>
         </details>
 
@@ -613,6 +668,14 @@ a{color:inherit}
                 <li>Cradle Malaysia: July 2026</li>
               </ul>
               <a href="https://www.circuit-accelerator.com/" target="_blank" rel="noopener">Circuit accelerator ↗</a>
+            </div>
+
+            <div class="story story--one">
+              <figure class="quote snap--r">
+                <span class="snap__n mono">Founder feedback</span>
+                <blockquote>"Base helped us refine our go-to-market message in a meaningful way. Their team is generous with their time, insightful in their feedback, and deeply passionate about building great products."</blockquote>
+                <figcaption><b>Wayne (Retrimentum)</b><span>Co-founder of Upshot · via Circuit accelerator</span></figcaption>
+              </figure>
             </div>
           </div>
         </details>
@@ -645,6 +708,15 @@ a{color:inherit}
                 <li>100+ attendees per event</li>
                 <li>4 events across MY &amp; SG</li>
               </ul>
+            </div>
+
+            <div class="story story--one">
+              <figure class="snap snap--l">
+                <span class="tape" aria-hidden="true"></span>
+                <span class="snap__n mono">IRL · Malaysia</span>
+                <img src="assets/cases/openclaw-gathering.webp" width="2000" height="1334" loading="lazy" alt="Large group photo of builders and the Base team on a pickleball court at the OpenClaw community gathering in Malaysia">
+                <figcaption>MY openclaw community gathering. pickleball, builders and a lot of blue tees.</figcaption>
+              </figure>
             </div>
           </div>
         </details>
