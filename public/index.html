@@ -150,7 +150,18 @@ a{color:inherit}
 .pitch{padding-block:40px 100px;border-top:1.5px solid var(--ink)}
 .pitch__grid{display:grid;gap:48px}
 @media (min-width:900px){.pitch__grid{grid-template-columns:1.05fr 1fr;align-items:start}.pitch__left{position:sticky;top:120px}}
-.sec-label{display:flex;justify-content:space-between;gap:16px;padding-block:14px 40px;color:var(--ink-soft)}
+.sec-label{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;padding-block:14px 40px;color:var(--ink-soft)}
+.sec-label .linkbtn{margin-left:auto}
+.linkbtn{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:inherit;background:none;border:1px solid currentColor;padding:5px 9px;cursor:pointer;white-space:nowrap;opacity:.75}
+.linkbtn::before{content:"# ";color:var(--blue)}
+.receipts .linkbtn::before,.foot .linkbtn::before{color:inherit}
+.linkbtn:hover,.linkbtn.done{opacity:1;background:var(--blue);color:var(--paper);border-color:var(--blue)}
+.linkbtn.done::before{color:inherit}
+.case__meta .linkbtn{margin-left:auto}
+section[id],footer[id],details.case{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 44px)}
+.flash{animation:flash 1.8s ease-out}
+@keyframes flash{0%,30%{box-shadow:inset 0 0 0 3px var(--blue)}100%{box-shadow:inset 0 0 0 3px transparent}}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);transform:translateX(-50%);z-index:90;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:12px;padding:10px 14px;max-width:calc(100vw - 32px);overflow-wrap:anywhere}
 .h-big{font-family:var(--display);font-weight:400;font-size:clamp(40px,6vw,76px);line-height:.95;text-transform:uppercase;margin:0;text-wrap:balance}
 .h-big em{font-style:normal;color:var(--blue)}
 .pitch p{max-width:52ch;font-size:17px;color:var(--ink-soft);margin:22px 0 28px}
@@ -318,7 +329,7 @@ a{color:inherit}
   </header>
 
   <!-- NOTE -->
-  <section class="note" aria-label="A note from Wayne">
+  <section class="note" id="note" aria-label="A note from Wayne">
     <div class="wrap">
       <blockquote>
         "I've shipped the frontend, written the thread, run the KOL campaign <u>and built the dashboard that reports on it.</u> one person, the whole funnel."
@@ -330,7 +341,7 @@ a{color:inherit}
   <!-- PITCH -->
   <section class="pitch" id="pitch">
     <div class="wrap">
-      <div class="sec-label mono"><span>02 / What I do</span><span>Code · Culture · Data</span></div>
+      <div class="sec-label mono"><span>02 / What I do</span><span>Code · Culture · Data</span><button type="button" class="linkbtn" data-link="pitch">Copy link</button></div>
       <div class="pitch__grid">
         <div class="pitch__left">
           <h2 class="h-big">I'm your person to <em>scale it</em> in SEA</h2>
@@ -353,7 +364,7 @@ a{color:inherit}
   <!-- RECEIPTS -->
   <section class="receipts" id="receipts">
     <div class="wrap">
-      <div class="sec-label mono"><span>03 / Receipts</span><span>Numbers from the CV, not vibes</span></div>
+      <div class="sec-label mono"><span>03 / Receipts</span><span>Numbers from the CV, not vibes</span><button type="button" class="linkbtn" data-link="receipts">Copy link</button></div>
       <div class="stats">
         <div class="stat"><b>77<i>K</i></b><span>X followers at Gambit, grown from 5K organically</span></div>
         <div class="stat"><b><i>$</i>3M<i>+</i></b><span>Platform volume the growth contributed to</span></div>
@@ -369,7 +380,7 @@ a{color:inherit}
   <!-- WORK -->
   <section class="work" id="work">
     <div class="wrap">
-      <div class="sec-label mono"><span>04 / Work</span><span>Tap a project to open it</span></div>
+      <div class="sec-label mono"><span>04 / Work</span><span>Tap a project to open it</span><button type="button" class="linkbtn" data-link="work">Copy link</button></div>
       <div class="work__intro">
         <h2 class="h-big">Work I'm super <em>proud of</em></h2>
         <span class="hand">the good stuff ↓</span>
@@ -382,9 +393,9 @@ a{color:inherit}
       </div>
 
       <div class="cases">
-        <details class="case" data-co="gambit" open>
+        <details class="case" id="gambit-launch" data-co="gambit" open>
           <summary>
-            <span class="case__meta mono"><b>Ethlas / Gambit</b><span>Launch campaign</span><span>2024</span></span>
+            <span class="case__meta mono"><b>Ethlas / Gambit</b><span>Launch campaign</span><span>2024</span><button type="button" class="linkbtn" data-link="gambit-launch">Copy link</button></span>
             <h3>Gambit launch campaign</h3>
             <span class="case__toggle" aria-hidden="true">+</span>
           </summary>
@@ -411,9 +422,9 @@ a{color:inherit}
           </div>
         </details>
 
-        <details class="case" data-co="base">
+        <details class="case" id="city-protocol" data-co="base">
           <summary>
-            <span class="case__meta mono"><b>Coinbase / Base</b><span>$10K grant campaign</span><span>2026</span></span>
+            <span class="case__meta mono"><b>Coinbase / Base</b><span>$10K grant campaign</span><span>2026</span><button type="button" class="linkbtn" data-link="city-protocol">Copy link</button></span>
             <h3>Base Discovery × City Protocol</h3>
             <span class="case__toggle" aria-hidden="true">+</span>
           </summary>
@@ -438,9 +449,9 @@ a{color:inherit}
           </div>
         </details>
 
-        <details class="case" data-co="base">
+        <details class="case" id="ai-dashboard" data-co="base">
           <summary>
-            <span class="case__meta mono"><b>Coinbase / Base</b><span>Built solo with Claude Code</span><span>2026</span></span>
+            <span class="case__meta mono"><b>Coinbase / Base</b><span>Built solo with Claude Code</span><span>2026</span><button type="button" class="linkbtn" data-link="ai-dashboard">Copy link</button></span>
             <h3>APAC AI dashboard &amp; KPI automation</h3>
             <span class="case__toggle" aria-hidden="true">+</span>
           </summary>
@@ -464,9 +475,9 @@ a{color:inherit}
           </div>
         </details>
 
-        <details class="case" data-co="base">
+        <details class="case" id="okx-kol-night" data-co="base">
           <summary>
-            <span class="case__meta mono"><b>Coinbase / Base</b><span>Private KOL event · w/ OKX &amp; OG Labs</span><span>2026</span></span>
+            <span class="case__meta mono"><b>Coinbase / Base</b><span>Private KOL event · w/ OKX &amp; OG Labs</span><span>2026</span><button type="button" class="linkbtn" data-link="okx-kol-night">Copy link</button></span>
             <h3>OKX Chinese New Year KOL night</h3>
             <span class="case__toggle" aria-hidden="true">+</span>
           </summary>
@@ -491,9 +502,9 @@ a{color:inherit}
           </div>
         </details>
 
-        <details class="case" data-co="base">
+        <details class="case" id="founders-house" data-co="base">
           <summary>
-            <span class="case__meta mono"><b>Coinbase / Base</b><span>Base Batches 002 @ Network School</span><span>2025</span></span>
+            <span class="case__meta mono"><b>Coinbase / Base</b><span>Base Batches 002 @ Network School</span><span>2025</span><button type="button" class="linkbtn" data-link="founders-house">Copy link</button></span>
             <h3>Base Founder's House</h3>
             <span class="case__toggle" aria-hidden="true">+</span>
           </summary>
@@ -518,9 +529,9 @@ a{color:inherit}
           </div>
         </details>
 
-        <details class="case" data-co="base">
+        <details class="case" id="accelerators" data-co="base">
           <summary>
-            <span class="case__meta mono"><b>Coinbase / Base</b><span>Top-of-funnel partnerships</span><span>2026</span></span>
+            <span class="case__meta mono"><b>Coinbase / Base</b><span>Top-of-funnel partnerships</span><span>2026</span><button type="button" class="linkbtn" data-link="accelerators">Copy link</button></span>
             <h3>NewCampus &amp; Cradle accelerators</h3>
             <span class="case__toggle" aria-hidden="true">+</span>
           </summary>
@@ -545,9 +556,9 @@ a{color:inherit}
           </div>
         </details>
 
-        <details class="case" data-co="base">
+        <details class="case" id="base-events" data-co="base">
           <summary>
-            <span class="case__meta mono"><b>Coinbase / Base</b><span>IRL · Malaysia &amp; Singapore</span><span>2025–26</span></span>
+            <span class="case__meta mono"><b>Coinbase / Base</b><span>IRL · Malaysia &amp; Singapore</span><span>2025–26</span><button type="button" class="linkbtn" data-link="base-events">Copy link</button></span>
             <h3>Base community events</h3>
             <span class="case__toggle" aria-hidden="true">+</span>
           </summary>
@@ -577,9 +588,9 @@ a{color:inherit}
           </div>
         </details>
 
-        <details class="case" data-co="giants">
+        <details class="case" id="giants-ordinals" data-co="giants">
           <summary>
-            <span class="case__meta mono"><b>2MR Labs / Giants</b><span>Ordinals GTM with Magic Eden</span><span>2022–24</span></span>
+            <span class="case__meta mono"><b>2MR Labs / Giants</b><span>Ordinals GTM with Magic Eden</span><span>2022–24</span><button type="button" class="linkbtn" data-link="giants-ordinals">Copy link</button></span>
             <h3>Giants: 0 → 40K &amp; a 2-hour mint</h3>
             <span class="case__toggle" aria-hidden="true">+</span>
           </summary>
@@ -607,7 +618,7 @@ a{color:inherit}
   <!-- EXPERIENCE -->
   <section class="exp" id="experience">
     <div class="wrap">
-      <div class="sec-label mono"><span>05 / Experience</span><span>2018 → now</span></div>
+      <div class="sec-label mono"><span>05 / Experience</span><span>2018 → now</span><button type="button" class="linkbtn" data-link="experience">Copy link</button></div>
       <h2 class="h-big" style="margin-bottom:36px">Where I've <em>shipped</em></h2>
       <div class="jobs">
         <article class="job">
@@ -664,7 +675,7 @@ a{color:inherit}
   </section>
 
   <!-- TOOLKIT -->
-  <section class="kit" aria-label="Toolkit">
+  <section class="kit" id="toolkit" aria-label="Toolkit">
     <div class="wrap">
       <div class="kit__grid">
         <figure class="kit__photo polaroid">
@@ -673,7 +684,7 @@ a{color:inherit}
           <figcaption>ready to build</figcaption>
         </figure>
         <div>
-          <div class="sec-label mono" style="padding-top:0"><span>Toolkit</span><span>What I bring to the group chat</span></div>
+          <div class="sec-label mono" style="padding-top:0"><span>Toolkit</span><span>What I bring to the group chat</span><button type="button" class="linkbtn" data-link="toolkit">Copy link</button></div>
           <div class="kit__cols">
             <div>
               <h3>Skills</h3>
@@ -706,7 +717,7 @@ a{color:inherit}
   <!-- FAQ -->
   <section class="faq" id="faq">
     <div class="wrap">
-      <div class="sec-label mono"><span>06 / Before you ask</span><span>Answered in my own handwriting</span></div>
+      <div class="sec-label mono"><span>06 / Before you ask</span><span>Answered in my own handwriting</span><button type="button" class="linkbtn" data-link="faq">Copy link</button></div>
       <div class="faq__list">
         <div class="qa"><span class="qa__n">Q.01</span><h3>How soon can you start?</h3><p>sooner than your next token unlock.</p></div>
         <div class="qa"><span class="qa__n">Q.02</span><h3>Why a dev in marketing?</h3><p>i read the docs, i can talk to the engineers, and if the dashboard doesn't exist yet, i'll build it.</p></div>
@@ -733,6 +744,7 @@ a{color:inherit}
     <div class="foot__base mono">
       <span>Handmade with code, culture &amp; data</span>
       <span>© 2026 Wayne Choo</span>
+      <button type="button" class="linkbtn" data-link="contact">Copy link</button>
     </div>
   </div>
 </footer>
@@ -755,7 +767,9 @@ a{color:inherit}
     setTimeout(goLive, 250);
     setTimeout(() => { intro.hidden = true; }, 1000);
   };
-  if (reduceMotion) { intro.hidden = true; goLive(); }
+  const hashTarget = () => { const id = decodeURIComponent(location.hash.slice(1)); return id ? document.getElementById(id) : null; };
+  const deepLink = hashTarget();
+  if (reduceMotion || deepLink) { intro.hidden = true; finished = true; goLive(); }
   else {
     hero.classList.add('armed');
     document.documentElement.style.overflow = 'hidden';
@@ -835,6 +849,38 @@ a{color:inherit}
     const fallback = () => { const r = document.createRange(); r.selectNodeContents(email); const s = getSelection(); s.removeAllRanges(); s.addRange(r); copy.textContent = 'Selected'; };
     try { navigator.clipboard.writeText(email.textContent).then(done, fallback); } catch (e) { fallback(); }
   });
+
+  // ---------- section anchors ----------
+  const openTarget = (smooth) => {
+    const el = hashTarget(); if (!el || el.closest('.intro, .menu')) return;
+    if (el.matches('details.case')) {
+      btns.forEach(x => x.setAttribute('aria-pressed', x.dataset.f === 'all'));
+      cases.forEach(c => { c.hidden = false; });
+      el.open = true;
+    }
+    el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+    el.scrollIntoView({ behavior: smooth && !reduce ? 'smooth' : 'instant', block: 'start' });
+  };
+  if (deepLink) {
+    openTarget(false);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => openTarget(false));
+    addEventListener('load', () => openTarget(false), { once: true });
+  }
+  addEventListener('hashchange', () => openTarget(true));
+
+  let toastTimer;
+  const toast = (msg) => {
+    let t = document.querySelector('.toast');
+    if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 2600);
+  };
+  document.querySelectorAll('.linkbtn').forEach(b => b.addEventListener('click', (e) => {
+    e.preventDefault(); e.stopPropagation();
+    const url = location.origin + location.pathname + '#' + b.dataset.link;
+    const done = () => { b.classList.add('done'); b.textContent = 'Copied'; toast('Link copied: ' + url); setTimeout(() => { b.classList.remove('done'); b.textContent = 'Copy link'; }, 1800); };
+    const fallback = () => { history.replaceState(null, '', '#' + b.dataset.link); toast('Copy this link from the address bar: ' + url); };
+    try { navigator.clipboard.writeText(url).then(done, fallback); } catch (err) { fallback(); }
+  }));
 })();
 </script>
 </body>
