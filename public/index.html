@@ -52,6 +52,16 @@ a{color:inherit}
 .ticker__track{display:inline-flex;gap:28px;animation:tick 38s linear infinite;padding-left:var(--gutter-l)}
 .ticker span{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 .ticker b{color:#7C9BFF;font-weight:400}
+
+/* ---------- section jump bar ---------- */
+.jump{border-bottom:1.5px solid var(--ink);background:var(--paper)}
+@media (max-width:759px){.jump{display:none}} /* phones use the side Menu */
+.jump__list{list-style:none;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding-block:14px}
+.jump a{display:inline-flex;align-items:baseline;gap:8px;text-decoration:none;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:8px 14px;background:var(--paper);transition:background .2s,color .2s,border-color .2s}
+.jump a small{font-size:10px;color:var(--blue)}
+.jump a:hover{background:var(--blue);color:var(--paper);border-color:var(--blue)}
+.jump a:hover small{color:var(--paper)}
+section[id],footer[id]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 44px)}
 @keyframes tick{to{transform:translateX(-50%)}}
 
 /* ---------- side tab + menu ---------- */
@@ -272,6 +282,17 @@ a{color:inherit}
     <span>5K → 77K on X, organically</span><b>✦</b><span>$3M+ platform volume</span><b>✦</b><span>Top 3 on DappRadar</span><b>✦</b><span>Base campaigns across 4 SEA markets</span><b>✦</b><span>Open to the next build</span><b>✦</b>
   </div>
 </div>
+
+<nav class="jump" aria-label="Jump to a section">
+  <ul class="jump__list wrap">
+    <li><a href="#pitch"><small>02</small>What I do</a></li>
+    <li><a href="#receipts"><small>03</small>Receipts</a></li>
+    <li><a href="#work"><small>04</small>Work</a></li>
+    <li><a href="#experience"><small>05</small>Experience</a></li>
+    <li><a href="#faq"><small>06</small>Before you ask</a></li>
+    <li><a href="#contact"><small>07</small>Say gm</a></li>
+  </ul>
+</nav>
 
 <button class="tab" id="menuOpen" aria-controls="menu" aria-expanded="false"><strong>W.</strong><em>Menu</em></button>
 
@@ -755,7 +776,10 @@ a{color:inherit}
     setTimeout(goLive, 250);
     setTimeout(() => { intro.hidden = true; }, 1000);
   };
-  if (reduceMotion) { intro.hidden = true; goLive(); }
+  // a link straight to a section (e.g. /#work) skips the intro
+  const sectionFromHash = () => { const id = decodeURIComponent(location.hash.slice(1)); const el = id ? document.getElementById(id) : null; return el && el.matches('section, footer') ? el : null; };
+  const deepLink = sectionFromHash();
+  if (reduceMotion || deepLink) { intro.hidden = true; finished = true; goLive(); }
   else {
     hero.classList.add('armed');
     document.documentElement.style.overflow = 'hidden';
@@ -835,6 +859,14 @@ a{color:inherit}
     const fallback = () => { const r = document.createRange(); r.selectNodeContents(email); const s = getSelection(); s.removeAllRanges(); s.addRange(r); copy.textContent = 'Selected'; };
     try { navigator.clipboard.writeText(email.textContent).then(done, fallback); } catch (e) { fallback(); }
   });
+
+  // ---------- section links ----------
+  const jumpTo = (smooth) => { const el = sectionFromHash(); if (el) el.scrollIntoView({ behavior: smooth && !reduce ? 'smooth' : 'instant', block: 'start' }); };
+  if (deepLink) {
+    jumpTo(false);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => jumpTo(false));
+    addEventListener('load', () => jumpTo(false), { once: true });
+  }
 })();
 </script>
 </body>
