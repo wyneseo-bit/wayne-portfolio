@@ -214,6 +214,57 @@ section[id],footer[id]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 44p
 .results a{display:inline-block;margin-top:16px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
 .results a+a{margin-left:14px}
 
+/* case story: taped snapshots + rebuilt highlights board */
+.story{grid-column:1/-1;display:grid;gap:44px;margin-top:12px}
+.story__row{display:grid;gap:36px 28px;align-items:start}
+@media (min-width:860px){.story__row{grid-template-columns:1.15fr 1fr}}
+.snap{position:relative;margin:0;background:#fff;padding:12px 12px 16px;box-shadow:0 1px 0 var(--line),0 18px 40px -20px rgba(17,18,22,.45);min-width:0}
+.snap--wide{transform:rotate(-1.2deg)}
+.snap--cal{transform:rotate(1.6deg)}
+@media (min-width:860px){.snap--cal{margin-top:46px}}
+.snap img{display:block;width:100%;height:auto;max-width:100%}
+.snap figcaption{font-family:var(--hand);font-size:24px;line-height:1.15;color:var(--ink);margin-top:10px;padding-inline:4px}
+.snap .tape{left:18%;transform:rotate(-6deg)}
+.snap--cal .tape{left:auto;right:12%;transform:rotate(5deg)}
+.snap__n{position:absolute;z-index:2;top:-11px;left:14px;background:var(--blue);color:var(--paper);padding:4px 8px;font-size:10px}
+.hl .snap__n{position:static}
+/* single visual per case */
+.story--one{margin-top:4px}
+.story--one > *{width:min(100%,680px)}
+.snap--l{justify-self:start;transform:rotate(-1.2deg)}
+.snap--r{justify-self:end;transform:rotate(1.3deg)}
+.snap--tall{width:min(100%,380px)!important}
+.browser{position:relative;margin:0;background:#fff;border:1.5px solid var(--ink);box-shadow:8px 8px 0 var(--blue);min-width:0}
+.browser__bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1.5px solid var(--ink);background:var(--paper-2)}
+.browser__bar i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink)}
+.browser__bar span{margin-left:10px;font-family:var(--mono);font-size:11px;color:var(--ink-soft);background:var(--paper);border:1px solid var(--line);padding:3px 10px;border-radius:999px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.browser img{display:block;width:100%;height:auto}
+.browser figcaption{font-family:var(--hand);font-size:24px;line-height:1.15;padding:10px 14px 14px;border-top:1.5px solid var(--ink)}
+.quote{position:relative;margin:0;background:var(--blue);color:var(--paper);padding:34px clamp(18px,4vw,36px) 26px;min-width:0}
+.quote blockquote{margin:0;font-family:var(--body);font-size:clamp(19px,2.1vw,24px);line-height:1.35;font-weight:500;text-wrap:pretty}
+.quote figcaption{display:flex;flex-direction:column;gap:2px;margin-top:22px;padding-top:14px;border-top:1px solid rgba(242,241,236,.35)}
+.quote figcaption b{font-family:var(--hand);font-size:26px;font-weight:700}
+.quote figcaption span{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#C9D5FF}
+.quote .snap__n{background:var(--ink)}
+
+.hl{position:relative;background:var(--ink);color:var(--paper);padding:26px clamp(16px,4vw,40px) 40px;transform:rotate(-.4deg);
+  background-image:radial-gradient(rgba(242,241,236,.35) 1px,transparent 1.2px),radial-gradient(rgba(242,241,236,.18) 1px,transparent 1.2px);background-size:46px 46px,29px 29px;background-position:0 0,13px 21px}
+.hl__top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:30px}
+.hl__title{border:1.5px solid var(--paper);border-radius:999px;padding:7px 16px;font-size:11px}
+.hl__groups{display:grid;gap:44px}
+@media (min-width:700px){.hl__groups{grid-template-columns:1fr 1fr;gap:24px}}
+.hl__group{min-width:0}
+.hl p{margin:0}
+.hl__head{display:flex;flex-direction:column;align-items:center;text-align:center}
+.hl__head b{font-family:var(--display);font-weight:400;font-size:clamp(56px,7vw,88px);line-height:.9}
+.hl__head span{font-family:var(--hand);font-size:26px;color:#7C9BFF}
+.hl__legs{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:58px;text-align:center}
+.hl__legs::before{content:"";position:absolute;top:10px;left:25%;right:25%;height:40px;border:1.5px solid #7C9BFF;border-bottom:0}
+.hl__legs::after{content:"";position:absolute;top:-4px;left:50%;height:14px;border-left:1.5px solid #7C9BFF}
+.hl__legs b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(30px,3.4vw,42px);line-height:1;font-variant-numeric:tabular-nums}
+.hl__legs b i{font-style:normal;color:#7C9BFF;font-size:.6em}
+.hl__legs span{display:block;margin-top:8px;font-size:13px;line-height:1.35;color:#B8BAC4}
+
 /* ---------- experience ---------- */
 .exp{padding-block:80px;background:var(--paper-2)}
 .jobs{display:grid;gap:0;margin-top:8px}
@@ -420,14 +471,54 @@ section[id],footer[id]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 44p
               </ul>
             </div>
             <div class="results">
-              <h4>Results</h4>
+              <h4>At a glance</h4>
               <ul>
-                <li>2.7M WELS traded (&gt;$500K)</li>
-                <li>120K transactions</li>
-                <li>2.1K+ gamers · 40K games</li>
+                <li>$25K volume in the first 30 min</li>
+                <li>100+ community collabs</li>
+                <li>7 KOL celebrity matches</li>
                 <li>30%+ of WL signups became traders</li>
               </ul>
               <a href="https://x.com/Gambit_fi/status/1813153937136243119" target="_blank" rel="noopener">View post ↗</a>
+            </div>
+
+            <div class="story">
+              <div class="story__row">
+                <figure class="snap snap--wide">
+                  <span class="tape" aria-hidden="true"></span>
+                  <span class="snap__n mono">01 / IRL</span>
+                  <img src="assets/gambit/watch-party.webp" width="1200" height="752" loading="lazy" alt="Four photos of a packed watch party for The International 2024, with Razer and Gambit Finance branding on the big screens">
+                  <figcaption>TI 2024 watch party with Razer. full house, bean bags and all.</figcaption>
+                </figure>
+                <figure class="snap snap--cal">
+                  <span class="tape" aria-hidden="true"></span>
+                  <span class="snap__n mono">02 / Spaces</span>
+                  <img src="assets/gambit/spaces-calendar.webp" width="1920" height="1080" loading="lazy" alt="Gambit Mega Spaces calendar: speakers and partner projects in three daily slots from 25 to 28 June">
+                  <figcaption>4 days of mega spaces, 3 slots a day, 25–28 june.</figcaption>
+                </figure>
+              </div>
+
+              <div class="hl">
+                <div class="hl__top">
+                  <span class="snap__n mono">03 / Results</span>
+                  <span class="hl__title mono">Campaign highlights</span>
+                </div>
+                <div class="hl__groups">
+                  <div class="hl__group">
+                    <p class="hl__head"><b>250+</b><span>Traders</span></p>
+                    <div class="hl__legs">
+                      <p><b>2.7M <i>wELS</i></b><span>Total trading volume (&gt;$500K)</span></p>
+                      <p><b>120K</b><span>Total transactions</span></p>
+                    </div>
+                  </div>
+                  <div class="hl__group">
+                    <p class="hl__head"><b>2.1K+</b><span>Gamers</span></p>
+                    <div class="hl__legs">
+                      <p><b>90K <i>vELS</i></b><span>Spent on top-ups (&gt;$20K)</span></p>
+                      <p><b>40K</b><span>Total games played</span></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </details>
@@ -456,6 +547,15 @@ section[id],footer[id]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 44p
               </ul>
               <a href="https://x.com/cityprotocolHQ/status/2041518714596868097" target="_blank" rel="noopener">View post ↗</a>
             </div>
+
+            <div class="story story--one">
+              <figure class="snap snap--r">
+                <span class="tape" aria-hidden="true"></span>
+                <span class="snap__n mono">Campaign key visual</span>
+                <img src="assets/cases/city-protocol.webp" width="2000" height="1493" loading="lazy" alt="City Protocol × Base Discovery campaign card: discover the latest projects on Base, with a reward pool from 10+ leading Base projects">
+                <figcaption>base discovery: a reward pool from 10+ leading base projects.</figcaption>
+              </figure>
+            </div>
           </div>
         </details>
 
@@ -481,6 +581,15 @@ section[id],footer[id]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 44p
                 <li>Planned for other regions</li>
               </ul>
               <a href="https://apac-sample.vercel.app/" target="_blank" rel="noopener">Open dashboard ↗</a>
+            </div>
+
+            <div class="story story--one">
+              <figure class="browser snap--l">
+                <span class="snap__n mono">Live dashboard</span>
+                <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>apac-sample.vercel.app</span></div>
+                <img src="assets/cases/apac-dashboard.webp" width="1365" height="978" loading="lazy" alt="Base APAC dashboard, Signups tab: total signups, top market and active markets, with a bar chart of signups by country">
+                <figcaption>signups, MAU/MATU, DEX volume and efficiency, 13 markets in one place. built solo with claude code.</figcaption>
+              </figure>
             </div>
           </div>
         </details>
@@ -509,6 +618,15 @@ section[id],footer[id]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 44p
               </ul>
               <a href="https://x.com/okxchinese/status/2015289953144697089/video/1" target="_blank" rel="noopener">OKX post ↗</a><a href="https://x.com/wyneseoo/status/2016183393718042899" target="_blank" rel="noopener">My post ↗</a>
             </div>
+
+            <div class="story story--one">
+              <figure class="snap snap--r snap--tall">
+                <span class="tape" aria-hidden="true"></span>
+                <span class="snap__n mono">Red carpet</span>
+                <img src="assets/cases/okx-cny.webp" width="1024" height="1365" loading="lazy" alt="Wayne with the OKX and Base team on the red carpet at the OKX Chinese New Year dinner, alongside performers in traditional Thai costume">
+                <figcaption>年夜饭 with OKX &amp; OG Labs. me in the white tee.</figcaption>
+              </figure>
+            </div>
           </div>
         </details>
 
@@ -536,6 +654,15 @@ section[id],footer[id]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 44p
               </ul>
               <a href="https://x.com/ns/status/2001198643509154097" target="_blank" rel="noopener">View post ↗</a>
             </div>
+
+            <div class="story story--one">
+              <figure class="snap snap--l">
+                <span class="tape" aria-hidden="true"></span>
+                <span class="snap__n mono">Batches 002</span>
+                <img src="assets/cases/founders-house.webp" width="2000" height="1333" loading="lazy" alt="Group photo of founders and the Base team in front of the Base Network State: Founders' House backdrop">
+                <figcaption>base network state: founders' house. the APAC teams, all in one frame.</figcaption>
+              </figure>
+            </div>
           </div>
         </details>
 
@@ -562,6 +689,14 @@ section[id],footer[id]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 44p
                 <li>Cradle Malaysia: July 2026</li>
               </ul>
               <a href="https://www.circuit-accelerator.com/" target="_blank" rel="noopener">Circuit accelerator ↗</a>
+            </div>
+
+            <div class="story story--one">
+              <figure class="quote snap--r">
+                <span class="snap__n mono">Founder feedback</span>
+                <blockquote>"Base helped us refine our go-to-market message in a meaningful way. Their team is generous with their time, insightful in their feedback, and deeply passionate about building great products."</blockquote>
+                <figcaption><b>Wayne (Retrimentum)</b><span>Co-founder of Upshot · via Circuit accelerator</span></figcaption>
+              </figure>
             </div>
           </div>
         </details>
@@ -594,6 +729,15 @@ section[id],footer[id]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 44p
                 <li>100+ attendees per event</li>
                 <li>4 events across MY &amp; SG</li>
               </ul>
+            </div>
+
+            <div class="story story--one">
+              <figure class="snap snap--l">
+                <span class="tape" aria-hidden="true"></span>
+                <span class="snap__n mono">IRL · Malaysia</span>
+                <img src="assets/cases/openclaw-gathering.webp" width="2000" height="1334" loading="lazy" alt="Large group photo of builders and the Base team on a pickleball court at the OpenClaw community gathering in Malaysia">
+                <figcaption>MY openclaw community gathering. pickleball, builders and a lot of blue tees.</figcaption>
+              </figure>
             </div>
           </div>
         </details>
