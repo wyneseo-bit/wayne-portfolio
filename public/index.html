@@ -52,6 +52,15 @@ a{color:inherit}
 .ticker__track{display:inline-flex;gap:28px;animation:tick 38s linear infinite;padding-left:var(--gutter-l)}
 .ticker span{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 .ticker b{color:#7C9BFF;font-weight:400}
+
+/* ---------- section jump bar ---------- */
+.jump{border-bottom:1.5px solid var(--ink);background:var(--paper)}
+.jump__list{list-style:none;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding-block:14px}
+.jump a{display:inline-flex;align-items:baseline;gap:8px;text-decoration:none;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:8px 14px;background:var(--paper);transition:background .2s,color .2s,border-color .2s}
+.jump a small{font-size:10px;color:var(--blue)}
+.jump a:hover{background:var(--blue);color:var(--paper);border-color:var(--blue)}
+.jump a:hover small{color:var(--paper)}
+section[id],footer[id]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 44px)}
 @keyframes tick{to{transform:translateX(-50%)}}
 
 /* ---------- side tab + menu ---------- */
@@ -150,18 +159,7 @@ a{color:inherit}
 .pitch{padding-block:40px 100px;border-top:1.5px solid var(--ink)}
 .pitch__grid{display:grid;gap:48px}
 @media (min-width:900px){.pitch__grid{grid-template-columns:1.05fr 1fr;align-items:start}.pitch__left{position:sticky;top:120px}}
-.sec-label{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;padding-block:14px 40px;color:var(--ink-soft)}
-.sec-label .linkbtn{margin-left:auto}
-.linkbtn{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:inherit;background:none;border:1px solid currentColor;padding:5px 9px;cursor:pointer;white-space:nowrap;opacity:.75}
-.linkbtn::before{content:"# ";color:var(--blue)}
-.receipts .linkbtn::before,.foot .linkbtn::before{color:inherit}
-.linkbtn:hover,.linkbtn.done{opacity:1;background:var(--blue);color:var(--paper);border-color:var(--blue)}
-.linkbtn.done::before{color:inherit}
-.case__meta .linkbtn{margin-left:auto}
-section[id],footer[id],details.case{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 44px)}
-.flash{animation:flash 1.8s ease-out}
-@keyframes flash{0%,30%{box-shadow:inset 0 0 0 3px var(--blue)}100%{box-shadow:inset 0 0 0 3px transparent}}
-.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);transform:translateX(-50%);z-index:90;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:12px;padding:10px 14px;max-width:calc(100vw - 32px);overflow-wrap:anywhere}
+.sec-label{display:flex;justify-content:space-between;gap:16px;padding-block:14px 40px;color:var(--ink-soft)}
 .h-big{font-family:var(--display);font-weight:400;font-size:clamp(40px,6vw,76px);line-height:.95;text-transform:uppercase;margin:0;text-wrap:balance}
 .h-big em{font-style:normal;color:var(--blue)}
 .pitch p{max-width:52ch;font-size:17px;color:var(--ink-soft);margin:22px 0 28px}
@@ -284,6 +282,17 @@ section[id],footer[id],details.case{scroll-margin-top:calc(env(safe-area-inset-t
   </div>
 </div>
 
+<nav class="jump" aria-label="Jump to a section">
+  <ul class="jump__list wrap">
+    <li><a href="#pitch"><small>02</small>What I do</a></li>
+    <li><a href="#receipts"><small>03</small>Receipts</a></li>
+    <li><a href="#work"><small>04</small>Work</a></li>
+    <li><a href="#experience"><small>05</small>Experience</a></li>
+    <li><a href="#faq"><small>06</small>Before you ask</a></li>
+    <li><a href="#contact"><small>07</small>Say gm</a></li>
+  </ul>
+</nav>
+
 <button class="tab" id="menuOpen" aria-controls="menu" aria-expanded="false"><strong>W.</strong><em>Menu</em></button>
 
 <nav class="menu" id="menu" hidden aria-label="Site">
@@ -329,7 +338,7 @@ section[id],footer[id],details.case{scroll-margin-top:calc(env(safe-area-inset-t
   </header>
 
   <!-- NOTE -->
-  <section class="note" id="note" aria-label="A note from Wayne">
+  <section class="note" aria-label="A note from Wayne">
     <div class="wrap">
       <blockquote>
         "I've shipped the frontend, written the thread, run the KOL campaign <u>and built the dashboard that reports on it.</u> one person, the whole funnel."
@@ -341,7 +350,7 @@ section[id],footer[id],details.case{scroll-margin-top:calc(env(safe-area-inset-t
   <!-- PITCH -->
   <section class="pitch" id="pitch">
     <div class="wrap">
-      <div class="sec-label mono"><span>02 / What I do</span><span>Code · Culture · Data</span><button type="button" class="linkbtn" data-link="pitch">Copy link</button></div>
+      <div class="sec-label mono"><span>02 / What I do</span><span>Code · Culture · Data</span></div>
       <div class="pitch__grid">
         <div class="pitch__left">
           <h2 class="h-big">I'm your person to <em>scale it</em> in SEA</h2>
@@ -364,7 +373,7 @@ section[id],footer[id],details.case{scroll-margin-top:calc(env(safe-area-inset-t
   <!-- RECEIPTS -->
   <section class="receipts" id="receipts">
     <div class="wrap">
-      <div class="sec-label mono"><span>03 / Receipts</span><span>Numbers from the CV, not vibes</span><button type="button" class="linkbtn" data-link="receipts">Copy link</button></div>
+      <div class="sec-label mono"><span>03 / Receipts</span><span>Numbers from the CV, not vibes</span></div>
       <div class="stats">
         <div class="stat"><b>77<i>K</i></b><span>X followers at Gambit, grown from 5K organically</span></div>
         <div class="stat"><b><i>$</i>3M<i>+</i></b><span>Platform volume the growth contributed to</span></div>
@@ -380,7 +389,7 @@ section[id],footer[id],details.case{scroll-margin-top:calc(env(safe-area-inset-t
   <!-- WORK -->
   <section class="work" id="work">
     <div class="wrap">
-      <div class="sec-label mono"><span>04 / Work</span><span>Tap a project to open it</span><button type="button" class="linkbtn" data-link="work">Copy link</button></div>
+      <div class="sec-label mono"><span>04 / Work</span><span>Tap a project to open it</span></div>
       <div class="work__intro">
         <h2 class="h-big">Work I'm super <em>proud of</em></h2>
         <span class="hand">the good stuff ↓</span>
@@ -393,9 +402,9 @@ section[id],footer[id],details.case{scroll-margin-top:calc(env(safe-area-inset-t
       </div>
 
       <div class="cases">
-        <details class="case" id="gambit-launch" data-co="gambit" open>
+        <details class="case" data-co="gambit" open>
           <summary>
-            <span class="case__meta mono"><b>Ethlas / Gambit</b><span>Launch campaign</span><span>2024</span><button type="button" class="linkbtn" data-link="gambit-launch">Copy link</button></span>
+            <span class="case__meta mono"><b>Ethlas / Gambit</b><span>Launch campaign</span><span>2024</span></span>
             <h3>Gambit launch campaign</h3>
             <span class="case__toggle" aria-hidden="true">+</span>
           </summary>
@@ -422,9 +431,9 @@ section[id],footer[id],details.case{scroll-margin-top:calc(env(safe-area-inset-t
           </div>
         </details>
 
-        <details class="case" id="city-protocol" data-co="base">
+        <details class="case" data-co="base">
           <summary>
-            <span class="case__meta mono"><b>Coinbase / Base</b><span>$10K grant campaign</span><span>2026</span><button type="button" class="linkbtn" data-link="city-protocol">Copy link</button></span>
+            <span class="case__meta mono"><b>Coinbase / Base</b><span>$10K grant campaign</span><span>2026</span></span>
             <h3>Base Discovery × City Protocol</h3>
             <span class="case__toggle" aria-hidden="true">+</span>
           </summary>
@@ -449,9 +458,9 @@ section[id],footer[id],details.case{scroll-margin-top:calc(env(safe-area-inset-t
           </div>
         </details>
 
-        <details class="case" id="ai-dashboard" data-co="base">
+        <details class="case" data-co="base">
           <summary>
-            <span class="case__meta mono"><b>Coinbase / Base</b><span>Built solo with Claude Code</span><span>2026</span><button type="button" class="linkbtn" data-link="ai-dashboard">Copy link</button></span>
+            <span class="case__meta mono"><b>Coinbase / Base</b><span>Built solo with Claude Code</span><span>2026</span></span>
             <h3>APAC AI dashboard &amp; KPI automation</h3>
             <span class="case__toggle" aria-hidden="true">+</span>
           </summary>
@@ -475,9 +484,9 @@ section[id],footer[id],details.case{scroll-margin-top:calc(env(safe-area-inset-t
           </div>
         </details>
 
-        <details class="case" id="okx-kol-night" data-co="base">
+        <details class="case" data-co="base">
           <summary>
-            <span class="case__meta mono"><b>Coinbase / Base</b><span>Private KOL event · w/ OKX &amp; OG Labs</span><span>2026</span><button type="button" class="linkbtn" data-link="okx-kol-night">Copy link</button></span>
+            <span class="case__meta mono"><b>Coinbase / Base</b><span>Private KOL event · w/ OKX &amp; OG Labs</span><span>2026</span></span>
             <h3>OKX Chinese New Year KOL night</h3>
             <span class="case__toggle" aria-hidden="true">+</span>
           </summary>
@@ -502,9 +511,9 @@ section[id],footer[id],details.case{scroll-margin-top:calc(env(safe-area-inset-t
           </div>
         </details>
 
-        <details class="case" id="founders-house" data-co="base">
+        <details class="case" data-co="base">
           <summary>
-            <span class="case__meta mono"><b>Coinbase / Base</b><span>Base Batches 002 @ Network School</span><span>2025</span><button type="button" class="linkbtn" data-link="founders-house">Copy link</button></span>
+            <span class="case__meta mono"><b>Coinbase / Base</b><span>Base Batches 002 @ Network School</span><span>2025</span></span>
             <h3>Base Founder's House</h3>
             <span class="case__toggle" aria-hidden="true">+</span>
           </summary>
@@ -529,9 +538,9 @@ section[id],footer[id],details.case{scroll-margin-top:calc(env(safe-area-inset-t
           </div>
         </details>
 
-        <details class="case" id="accelerators" data-co="base">
+        <details class="case" data-co="base">
           <summary>
-            <span class="case__meta mono"><b>Coinbase / Base</b><span>Top-of-funnel partnerships</span><span>2026</span><button type="button" class="linkbtn" data-link="accelerators">Copy link</button></span>
+            <span class="case__meta mono"><b>Coinbase / Base</b><span>Top-of-funnel partnerships</span><span>2026</span></span>
             <h3>NewCampus &amp; Cradle accelerators</h3>
             <span class="case__toggle" aria-hidden="true">+</span>
           </summary>
@@ -556,9 +565,9 @@ section[id],footer[id],details.case{scroll-margin-top:calc(env(safe-area-inset-t
           </div>
         </details>
 
-        <details class="case" id="base-events" data-co="base">
+        <details class="case" data-co="base">
           <summary>
-            <span class="case__meta mono"><b>Coinbase / Base</b><span>IRL · Malaysia &amp; Singapore</span><span>2025–26</span><button type="button" class="linkbtn" data-link="base-events">Copy link</button></span>
+            <span class="case__meta mono"><b>Coinbase / Base</b><span>IRL · Malaysia &amp; Singapore</span><span>2025–26</span></span>
             <h3>Base community events</h3>
             <span class="case__toggle" aria-hidden="true">+</span>
           </summary>
@@ -588,9 +597,9 @@ section[id],footer[id],details.case{scroll-margin-top:calc(env(safe-area-inset-t
           </div>
         </details>
 
-        <details class="case" id="giants-ordinals" data-co="giants">
+        <details class="case" data-co="giants">
           <summary>
-            <span class="case__meta mono"><b>2MR Labs / Giants</b><span>Ordinals GTM with Magic Eden</span><span>2022–24</span><button type="button" class="linkbtn" data-link="giants-ordinals">Copy link</button></span>
+            <span class="case__meta mono"><b>2MR Labs / Giants</b><span>Ordinals GTM with Magic Eden</span><span>2022–24</span></span>
             <h3>Giants: 0 → 40K &amp; a 2-hour mint</h3>
             <span class="case__toggle" aria-hidden="true">+</span>
           </summary>
@@ -618,7 +627,7 @@ section[id],footer[id],details.case{scroll-margin-top:calc(env(safe-area-inset-t
   <!-- EXPERIENCE -->
   <section class="exp" id="experience">
     <div class="wrap">
-      <div class="sec-label mono"><span>05 / Experience</span><span>2018 → now</span><button type="button" class="linkbtn" data-link="experience">Copy link</button></div>
+      <div class="sec-label mono"><span>05 / Experience</span><span>2018 → now</span></div>
       <h2 class="h-big" style="margin-bottom:36px">Where I've <em>shipped</em></h2>
       <div class="jobs">
         <article class="job">
@@ -675,7 +684,7 @@ section[id],footer[id],details.case{scroll-margin-top:calc(env(safe-area-inset-t
   </section>
 
   <!-- TOOLKIT -->
-  <section class="kit" id="toolkit" aria-label="Toolkit">
+  <section class="kit" aria-label="Toolkit">
     <div class="wrap">
       <div class="kit__grid">
         <figure class="kit__photo polaroid">
@@ -684,7 +693,7 @@ section[id],footer[id],details.case{scroll-margin-top:calc(env(safe-area-inset-t
           <figcaption>ready to build</figcaption>
         </figure>
         <div>
-          <div class="sec-label mono" style="padding-top:0"><span>Toolkit</span><span>What I bring to the group chat</span><button type="button" class="linkbtn" data-link="toolkit">Copy link</button></div>
+          <div class="sec-label mono" style="padding-top:0"><span>Toolkit</span><span>What I bring to the group chat</span></div>
           <div class="kit__cols">
             <div>
               <h3>Skills</h3>
@@ -717,7 +726,7 @@ section[id],footer[id],details.case{scroll-margin-top:calc(env(safe-area-inset-t
   <!-- FAQ -->
   <section class="faq" id="faq">
     <div class="wrap">
-      <div class="sec-label mono"><span>06 / Before you ask</span><span>Answered in my own handwriting</span><button type="button" class="linkbtn" data-link="faq">Copy link</button></div>
+      <div class="sec-label mono"><span>06 / Before you ask</span><span>Answered in my own handwriting</span></div>
       <div class="faq__list">
         <div class="qa"><span class="qa__n">Q.01</span><h3>How soon can you start?</h3><p>sooner than your next token unlock.</p></div>
         <div class="qa"><span class="qa__n">Q.02</span><h3>Why a dev in marketing?</h3><p>i read the docs, i can talk to the engineers, and if the dashboard doesn't exist yet, i'll build it.</p></div>
@@ -744,7 +753,6 @@ section[id],footer[id],details.case{scroll-margin-top:calc(env(safe-area-inset-t
     <div class="foot__base mono">
       <span>Handmade with code, culture &amp; data</span>
       <span>© 2026 Wayne Choo</span>
-      <button type="button" class="linkbtn" data-link="contact">Copy link</button>
     </div>
   </div>
 </footer>
@@ -767,8 +775,9 @@ section[id],footer[id],details.case{scroll-margin-top:calc(env(safe-area-inset-t
     setTimeout(goLive, 250);
     setTimeout(() => { intro.hidden = true; }, 1000);
   };
-  const hashTarget = () => { const id = decodeURIComponent(location.hash.slice(1)); return id ? document.getElementById(id) : null; };
-  const deepLink = hashTarget();
+  // a link straight to a section (e.g. /#work) skips the intro
+  const sectionFromHash = () => { const id = decodeURIComponent(location.hash.slice(1)); const el = id ? document.getElementById(id) : null; return el && el.matches('section, footer') ? el : null; };
+  const deepLink = sectionFromHash();
   if (reduceMotion || deepLink) { intro.hidden = true; finished = true; goLive(); }
   else {
     hero.classList.add('armed');
@@ -850,37 +859,13 @@ section[id],footer[id],details.case{scroll-margin-top:calc(env(safe-area-inset-t
     try { navigator.clipboard.writeText(email.textContent).then(done, fallback); } catch (e) { fallback(); }
   });
 
-  // ---------- section anchors ----------
-  const openTarget = (smooth) => {
-    const el = hashTarget(); if (!el || el.closest('.intro, .menu')) return;
-    if (el.matches('details.case')) {
-      btns.forEach(x => x.setAttribute('aria-pressed', x.dataset.f === 'all'));
-      cases.forEach(c => { c.hidden = false; });
-      el.open = true;
-    }
-    el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
-    el.scrollIntoView({ behavior: smooth && !reduce ? 'smooth' : 'instant', block: 'start' });
-  };
+  // ---------- section links ----------
+  const jumpTo = (smooth) => { const el = sectionFromHash(); if (el) el.scrollIntoView({ behavior: smooth && !reduce ? 'smooth' : 'instant', block: 'start' }); };
   if (deepLink) {
-    openTarget(false);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => openTarget(false));
-    addEventListener('load', () => openTarget(false), { once: true });
+    jumpTo(false);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => jumpTo(false));
+    addEventListener('load', () => jumpTo(false), { once: true });
   }
-  addEventListener('hashchange', () => openTarget(true));
-
-  let toastTimer;
-  const toast = (msg) => {
-    let t = document.querySelector('.toast');
-    if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
-    t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 2600);
-  };
-  document.querySelectorAll('.linkbtn').forEach(b => b.addEventListener('click', (e) => {
-    e.preventDefault(); e.stopPropagation();
-    const url = location.origin + location.pathname + '#' + b.dataset.link;
-    const done = () => { b.classList.add('done'); b.textContent = 'Copied'; toast('Link copied: ' + url); setTimeout(() => { b.classList.remove('done'); b.textContent = 'Copy link'; }, 1800); };
-    const fallback = () => { history.replaceState(null, '', '#' + b.dataset.link); toast('Copy this link from the address bar: ' + url); };
-    try { navigator.clipboard.writeText(url).then(done, fallback); } catch (err) { fallback(); }
-  }));
 })();
 </script>
 </body>
